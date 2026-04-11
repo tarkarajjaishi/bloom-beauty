@@ -13,17 +13,18 @@
 2. [Login Credentials](#login-credentials)
 3. [Prerequisites](#prerequisites)
 4. [Setup & Installation](#setup--installation)
-5. [Running the Application](#running-the-application)
-6. [Project Structure](#project-structure)
-7. [Website Pages](#website-pages)
-8. [User Controls (.ascx)](#user-controls-ascx)
-9. [Database Schema](#database-schema)
-10. [Technologies Used](#technologies-used)
-11. [Key Features](#key-features)
-12. [Email Notification Configuration](#email-notification-configuration)
-13. [Security Features](#security-features)
-14. [Assignment Requirements Mapping](#assignment-requirements-mapping)
-15. [Troubleshooting](#troubleshooting)
+5. [Database Setup & Connection](#database-setup--connection)
+6. [Running the Application](#running-the-application)
+7. [Project Structure](#project-structure)
+8. [Website Pages](#website-pages)
+9. [User Controls (.ascx)](#user-controls-ascx)
+10. [Database Schema](#database-schema)
+11. [Technologies Used](#technologies-used)
+12. [Key Features](#key-features)
+13. [Email Notification Configuration](#email-notification-configuration)
+14. [Security Features](#security-features)
+15. [Assignment Requirements Mapping](#assignment-requirements-mapping)
+16. [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -96,6 +97,146 @@ Or download and extract the ZIP file.
 4. Sample data (admin user, categories, 12 products) is **automatically seeded**
 
 > **No manual database setup is required.** The `DatabaseInit.cs` class handles everything automatically on first run.
+
+---
+
+## Database Setup & Connection
+
+### How It Works (Automatic Setup)
+
+The database is created **automatically** on first run. No manual SQL scripts needed. Here's what happens:
+
+1. `Global.asax.cs` calls `DatabaseInit.Initialize()` on `Application_Start`
+2. `DatabaseInit.cs` checks if `App_Data/BloomBeauty.mdf` exists
+3. If not, it creates the database, all 8 tables, and seeds sample data
+4. `MigrateDatabase()` runs next to apply any schema updates to existing databases
+
+### Default Connection String (Web.config)
+
+```xml
+<connectionStrings>
+  <add name="DefaultConnection"
+       connectionString="Server=(localdb)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|BloomBeauty.mdf;Database=BloomBeautyFinal;Trusted_Connection=True;MultipleActiveResultSets=true"
+       providerName="System.Data.SqlClient" />
+</connectionStrings>
+```
+
+**Connection String Breakdown:**
+
+| Part | Value | Meaning |
+|------|-------|---------|
+| `Server` | `(localdb)\MSSQLLocalDB` | SQL Server LocalDB instance (installed with Visual Studio) |
+| `AttachDbFilename` | `\|DataDirectory\|BloomBeauty.mdf` | Database file path (`|DataDirectory|` = `App_Data` folder) |
+| `Database` | `BloomBeautyFinal` | Logical database name |
+| `Trusted_Connection` | `True` | Uses Windows Authentication (no username/password needed) |
+| `MultipleActiveResultSets` | `true` | Allows multiple open DataReaders on one connection |
+
+### Step-by-Step: Clone and Run with Database
+
+#### Step 1: Verify LocalDB is Installed
+
+Open **Command Prompt** or **PowerShell** and run:
+
+```bash
+sqllocaldb info
+```
+
+You should see `MSSQLLocalDB` in the list. If not, install it:
+
+```bash
+sqllocaldb create MSSQLLocalDB
+sqllocaldb start MSSQLLocalDB
+```
+
+> LocalDB is automatically installed with Visual Studio 2019/2022 (ASP.NET workload).
+
+#### Step 2: Clone the Project
+
+```bash
+git clone https://github.com/tarkarajjaishi/bloom-beauty.git
+cd bloom-beauty
+```
+
+#### Step 3: Open and Run in Visual Studio
+
+1. Open **`BloomBeauty.sln`** in Visual Studio
+2. Press **Ctrl+Shift+B** to build
+3. Press **F5** to run
+4. On first run, the database is created automatically in `App_Data/`
+
+#### Step 4: Verify Database Created
+
+After running the app once, check the `App_Data` folder. You should see:
+
+```
+App_Data/
+  BloomBeauty.mdf        (database file)
+  BloomBeauty_log.ldf    (log file)
+```
+
+### Connect to Database Using SQL Server Management Studio (SSMS)
+
+1. Open **SQL Server Management Studio (SSMS)**
+2. In the Connect dialog:
+   - **Server type:** Database Engine
+   - **Server name:** `(localdb)\MSSQLLocalDB`
+   - **Authentication:** Windows Authentication
+3. Click **Connect**
+4. Expand **Databases** > **BloomBeautyFinal**
+5. Expand **Tables** to see all 8 tables (Users, Categories, Products, etc.)
+6. Right-click any table > **Select Top 1000 Rows** to view data
+
+### Connect to Database Using Visual Studio Server Explorer
+
+1. In Visual Studio, go to **View > Server Explorer**
+2. Right-click **Data Connections** > **Add Connection**
+3. Set:
+   - **Data source:** Microsoft SQL Server (SqlClient)
+   - **Server name:** `(localdb)\MSSQLLocalDB`
+   - **Authentication:** Windows Authentication
+   - **Database:** `BloomBeautyFinal`
+4. Click **Test Connection** to verify, then **OK**
+5. Expand the connection to browse tables and data
+
+### Connect via Command Line (sqlcmd)
+
+```bash
+sqlcmd -S "(localdb)\MSSQLLocalDB" -d BloomBeautyFinal -Q "SELECT * FROM Users"
+```
+
+### Using a Different SQL Server (Optional)
+
+If you want to use a full SQL Server instance instead of LocalDB, update the connection string in `Web.config`:
+
+**For SQL Server with Windows Authentication:**
+
+```xml
+<add name="DefaultConnection"
+     connectionString="Server=YOUR_SERVER_NAME;Database=BloomBeautyFinal;Trusted_Connection=True;MultipleActiveResultSets=true"
+     providerName="System.Data.SqlClient" />
+```
+
+**For SQL Server with SQL Authentication:**
+
+```xml
+<add name="DefaultConnection"
+     connectionString="Server=YOUR_SERVER_NAME;Database=BloomBeautyFinal;User Id=YOUR_USERNAME;Password=YOUR_PASSWORD;MultipleActiveResultSets=true"
+     providerName="System.Data.SqlClient" />
+```
+
+> **Important:** When using a full SQL Server (not LocalDB), remove the `AttachDbFilename` part. The database will be created inside SQL Server directly, not as an `.mdf` file.
+
+### Reset Database (Start Fresh)
+
+If you want to reset all data and start fresh:
+
+1. Stop the application
+2. Delete `App_Data/BloomBeauty.mdf` and `App_Data/BloomBeauty_log.ldf`
+3. Detach the database from LocalDB (if needed):
+   ```bash
+   sqlcmd -S "(localdb)\MSSQLLocalDB" -Q "IF EXISTS(SELECT * FROM sys.databases WHERE name='BloomBeautyFinal') ALTER DATABASE BloomBeautyFinal SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE BloomBeautyFinal;"
+   ```
+4. Run the application again - a fresh database with seed data will be created
 
 ---
 
