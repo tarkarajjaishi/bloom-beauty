@@ -1,0 +1,29 @@
+# Build output
+bin/
+obj/
+
+# Database files
+App_Data/*.mdf
+App_Data/*.ldf
+
+# User-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# VS files
+.vs/
+packages/
+
+# IIS Express config
+iisexpress.config
+
+# Temp files
+*.tmp
+*.bak
+*.swp
+Thumbs.db
+
+# ASP.NET temp
+Temporary ASP.NET Files/

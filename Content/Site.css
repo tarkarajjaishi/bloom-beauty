@@ -1,0 +1,277 @@
+/* Bloom Beauty - Custom Styles */
+/* CT081-3-3-MWM | Nikita Shrestha | Asia Pacific University */
+
+:root {
+    --purple: #8B5CF6;
+    --purple-dark: #7C3AED;
+    --purple-light: #A78BFA;
+    --pink: #D946EF;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.bg-purple {
+    background: linear-gradient(135deg, #8B5CF6, #7C3AED) !important;
+}
+
+.text-purple {
+    color: #8B5CF6 !important;
+}
+
+.btn-purple {
+    background: linear-gradient(135deg, #8B5CF6, #D946EF);
+    color: #fff;
+    border: none;
+}
+
+.btn-purple:hover {
+    background: linear-gradient(135deg, #7C3AED, #C026D3);
+    color: #fff;
+}
+
+.btn-outline-purple {
+    color: #8B5CF6;
+    border: 2px solid #8B5CF6;
+    background: transparent;
+}
+
+.btn-outline-purple:hover {
+    background: #8B5CF6;
+    color: #fff;
+}
+
+/* Navbar */
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* Product Card */
+.product-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(139, 92, 246, 0.2) !important;
+}
+
+/* Category Card */
+.category-card {
+    transition: transform 0.2s;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.category-card:hover {
+    transform: scale(1.03);
+}
+
+/* Banner */
+.banner-section {
+    margin-bottom: 30px;
+}
+
+/* Star Rating */
+.star-rating .fa-star {
+    color: #ffc107;
+    font-size: 1.2em;
+}
+
+.star-rating .fa-star-o {
+    color: #ddd;
+    font-size: 1.2em;
+}
+
+/* Status Badges */
+.badge-pending {
+    background-color: #ffc107;
+    color: #333;
+}
+
+.badge-confirmed {
+    background-color: #17a2b8;
+    color: #fff;
+}
+
+.badge-shipped {
+    background-color: #007bff;
+    color: #fff;
+}
+
+.badge-delivered {
+    background-color: #28a745;
+    color: #fff;
+}
+
+.badge-cancelled {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+/* Order Timeline */
+.timeline {
+    list-style: none;
+    padding: 0;
+    position: relative;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: #e9ecef;
+}
+
+.timeline-item {
+    padding-left: 50px;
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 5px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #e9ecef;
+    border: 3px solid #fff;
+}
+
+.timeline-item.active::before {
+    background: #8B5CF6;
+}
+
+.timeline-item.completed::before {
+    background: #28a745;
+}
+
+/* GridView Styling */
+.gridview-style {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.gridview-style th {
+    background: linear-gradient(135deg, #8B5CF6, #7C3AED);
+    color: #fff;
+    padding: 12px 15px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.gridview-style td {
+    padding: 10px 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.gridview-style tr:hover {
+    background-color: #f8f5ff;
+}
+
+.gridview-style tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+/* Form Styling */
+.form-control:focus {
+    border-color: #8B5CF6;
+    box-shadow: 0 0 0 0.2rem rgba(139, 92, 246, 0.25);
+}
+
+/* Footer */
+footer {
+    margin-top: auto;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .banner-section h1 {
+        font-size: 1.8rem;
+    }
+
+    .banner-section p {
+        font-size: 0.9rem;
+    }
+
+    .product-card img {
+        height: 150px !important;
+    }
+
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+
+    .gridview-style {
+        font-size: 0.85rem;
+    }
+
+    .gridview-style th,
+    .gridview-style td {
+        padding: 8px;
+    }
+
+    .card-body {
+        padding: 0.8rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .container {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .btn {
+        font-size: 0.85rem;
+    }
+
+    h1, .h1 {
+        font-size: 1.5rem;
+    }
+
+    h2, .h2 {
+        font-size: 1.3rem;
+    }
+}
+
+/* Validation */
+.validation-error {
+    color: #dc3545;
+    font-size: 0.85rem;
+}
+
+/* Admin Sidebar */
+.admin-sidebar .list-group-item {
+    border: none;
+    padding: 12px 20px;
+}
+
+.admin-sidebar .list-group-item:hover,
+.admin-sidebar .list-group-item.active {
+    background: linear-gradient(135deg, #8B5CF6, #D946EF);
+    color: #fff;
+}
+
+.admin-sidebar .list-group-item.active a,
+.admin-sidebar .list-group-item:hover a {
+    color: #fff;
+}

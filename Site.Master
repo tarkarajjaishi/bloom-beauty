@@ -1,0 +1,99 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="BloomBeauty.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title><%: Page.Title %> - Bloom Beauty</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+    <link href="Content/Site.css" rel="stylesheet" type="text/css" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-purple">
+            <div class="container">
+                <a class="navbar-brand" href="Default.aspx">
+                    <i class="fa fa-leaf"></i> Bloom Beauty
+                </a>
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav mr-auto">
+                        <li class="nav-item"><a class="nav-link" href="Default.aspx"><i class="fa fa-home"></i> Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Products.aspx"><i class="fa fa-shopping-bag"></i> Shop</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Categories.aspx"><i class="fa fa-th-large"></i> Categories</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Feedback.aspx"><i class="fa fa-envelope-o"></i> Feedback</a></li>
+                    </ul>
+                    <ul class="navbar-nav">
+                        <% if (Request.IsAuthenticated) { %>
+                            <li class="nav-item"><a class="nav-link" href="Cart.aspx"><i class="fa fa-shopping-cart"></i> Cart</a></li>
+                            <li class="nav-item"><a class="nav-link" href="Orders.aspx"><i class="fa fa-list-alt"></i> Orders</a></li>
+                            <li class="nav-item"><a class="nav-link" href="Profile.aspx"><i class="fa fa-user"></i> Profile</a></li>
+                            <% if (HttpContext.Current.User.IsInRole("Admin")) { %>
+                                <li class="nav-item"><a class="nav-link text-warning" href="Admin/Dashboard.aspx"><i class="fa fa-cog"></i> Admin</a></li>
+                            <% } %>
+                            <li class="nav-item">
+                                <asp:LinkButton ID="btnLogout" runat="server" CssClass="nav-link" OnClick="btnLogout_Click">
+                                    <i class="fa fa-sign-out"></i> Logout
+                                </asp:LinkButton>
+                            </li>
+                        <% } else { %>
+                            <li class="nav-item"><a class="nav-link" href="Login.aspx"><i class="fa fa-sign-in"></i> Login</a></li>
+                            <li class="nav-item"><a class="nav-link" href="Register.aspx"><i class="fa fa-user-plus"></i> Register</a></li>
+                        <% } %>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="container mt-4 mb-5">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </div>
+
+        <!-- Footer -->
+        <footer class="bg-purple text-white py-4 mt-auto">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h5><i class="fa fa-leaf"></i> Bloom Beauty</h5>
+                        <p class="small">Your one-stop shop for premium beauty products. From skincare to haircare, we bring beauty to your doorstep.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h5>Quick Links</h5>
+                        <ul class="list-unstyled small">
+                            <li><a href="Products.aspx" class="text-white">Shop</a></li>
+                            <li><a href="Categories.aspx" class="text-white">Categories</a></li>
+                            <li><a href="Feedback.aspx" class="text-white">Feedback</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h5>Contact</h5>
+                        <p class="small">
+                            <i class="fa fa-envelope"></i> info@bloombeauty.com<br />
+                            <i class="fa fa-phone"></i> +977-01-4567890<br />
+                            <i class="fa fa-map-marker"></i> Kathmandu, Nepal
+                        </p>
+                    </div>
+                </div>
+                <hr class="bg-light" />
+                <div class="text-center small">
+                    <p>&copy; 2025 Bloom Beauty. Developed by Nikita Shrestha | CT081-3-3-MWM | Asia Pacific University</p>
+                </div>
+            </div>
+        </footer>
+
+    </form>
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+    <asp:ContentPlaceHolder ID="ScriptsContent" runat="server" />
+</body>
+</html>
