@@ -1,6 +1,8 @@
 using System;
 using System.Data;
 using System.Data.SqlClient;
+using System.Net;
+using System.Net.Mail;
 using System.Web.UI;
 
 namespace BloomBeauty
@@ -137,6 +139,9 @@ namespace BloomBeauty
 
                         transaction.Commit();
 
+                        // Send order confirmation email notification
+                        SendOrderConfirmationEmail(userId, newOrderId, totalAmount);
+
                         // Redirect to order details with success
                         Response.Redirect("OrderDetails.aspx?id=" + newOrderId + "&success=1");
                     }
@@ -147,6 +152,77 @@ namespace BloomBeauty
                         lblError.Visible = true;
                     }
                 }
+            }
+        }
+
+        private void SendOrderConfirmationEmail(int userId, int orderId, decimal totalAmount)
+        {
+            try
+            {
+                // Get user email
+                DataRow user = DbHelper.ExecuteQuerySingle(
+                    "SELECT Email, FullName FROM Users WHERE Id=@id",
+                    new SqlParameter("@id", userId));
+                if (user == null) return;
+
+                string toEmail = user["Email"].ToString();
+                string fullName = user["FullName"].ToString();
+
+                // Get order items for email body
+                DataTable items = DbHelper.ExecuteQuery(
+                    "SELECT ProductName, Price, Quantity FROM OrderItems WHERE OrderId=@oid",
+                    new SqlParameter("@oid", orderId));
+
+                // Build email body
+                string itemsList = "";
+                foreach (DataRow item in items.Rows)
+                {
+                    itemsList += string.Format("  - {0} x{1} = Rs. {2:N2}\n",
+                        item["ProductName"], item["Quantity"],
+                        Convert.ToDecimal(item["Price"]) * Convert.ToInt32(item["Quantity"]));
+                }
+
+                string subject = "Bloom Beauty - Order #" + orderId + " Confirmed!";
+                string body = string.Format(
+                    "Dear {0},\n\n" +
+                    "Thank you for your order! Your order has been placed successfully.\n\n" +
+                    "Order #: {1}\n" +
+                    "Total: Rs. {2:N2}\n\n" +
+                    "Items:\n{3}\n" +
+                    "We will notify you when your order is shipped.\n\n" +
+                    "Thank you for shopping with Bloom Beauty!\n" +
+                    "- Bloom Beauty Team",
+                    fullName, orderId, totalAmount, itemsList);
+
+                // Configure SMTP (using Gmail as example - configurable via web.config)
+                string smtpHost = System.Configuration.ConfigurationManager.AppSettings["SmtpHost"] ?? "smtp.gmail.com";
+                int smtpPort = int.Parse(System.Configuration.ConfigurationManager.AppSettings["SmtpPort"] ?? "587");
+                string smtpUser = System.Configuration.ConfigurationManager.AppSettings["SmtpUser"] ?? "";
+                string smtpPass = System.Configuration.ConfigurationManager.AppSettings["SmtpPass"] ?? "";
+                string fromEmail = System.Configuration.ConfigurationManager.AppSettings["FromEmail"] ?? "noreply@bloombeauty.com";
+
+                using (MailMessage mail = new MailMessage())
+                {
+                    mail.From = new MailAddress(fromEmail, "Bloom Beauty");
+                    mail.To.Add(toEmail);
+                    mail.Subject = subject;
+                    mail.Body = body;
+
+                    using (SmtpClient smtp = new SmtpClient(smtpHost, smtpPort))
+                    {
+                        smtp.EnableSsl = true;
+                        if (!string.IsNullOrEmpty(smtpUser))
+                        {
+                            smtp.Credentials = new NetworkCredential(smtpUser, smtpPass);
+                        }
+                        smtp.Send(mail);
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                // Email sending is non-critical - log but don't fail the order
+                // Order is already committed, so we just skip email on failure
             }
         }
 

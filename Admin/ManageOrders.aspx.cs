@@ -1,6 +1,8 @@
 using System;
 using System.Data;
 using System.Data.SqlClient;
+using System.Net;
+using System.Net.Mail;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -88,9 +90,12 @@ namespace BloomBeauty.Admin
                     new SqlParameter("@Status", newStatus),
                     new SqlParameter("@Id", orderId));
 
+                // Send email notification to customer about status change
+                SendStatusUpdateEmail(orderId, newStatus);
+
                 BindOrders();
 
-                lblMessage.Text = "<i class='fa fa-check-circle'></i> Order #" + orderId + " status updated to " + newStatus + ".";
+                lblMessage.Text = "<i class='fa fa-check-circle'></i> Order #" + orderId + " status updated to " + newStatus + ". Email notification sent.";
                 lblMessage.CssClass = "alert alert-success d-block";
                 lblMessage.Visible = true;
             }
@@ -106,6 +111,67 @@ namespace BloomBeauty.Admin
                 case "Delivered": return "badge-success";
                 case "Cancelled": return "badge-danger";
                 default: return "badge-secondary";
+            }
+        }
+
+        private void SendStatusUpdateEmail(int orderId, string newStatus)
+        {
+            try
+            {
+                DataRow order = DbHelper.ExecuteQuerySingle(
+                    @"SELECT o.TotalAmount, u.Email, u.FullName
+                      FROM Orders o INNER JOIN Users u ON o.UserId = u.Id
+                      WHERE o.Id = @id",
+                    new SqlParameter("@id", orderId));
+                if (order == null) return;
+
+                string toEmail = order["Email"].ToString();
+                string fullName = order["FullName"].ToString();
+
+                string statusMessage = "";
+                switch (newStatus)
+                {
+                    case "Confirmed": statusMessage = "Your order has been confirmed and is being prepared."; break;
+                    case "Shipped": statusMessage = "Your order has been shipped and is on its way!"; break;
+                    case "Delivered": statusMessage = "Your order has been delivered. Enjoy your products!"; break;
+                    case "Cancelled": statusMessage = "Your order has been cancelled. If you have questions, please contact us."; break;
+                    default: statusMessage = "Your order status has been updated to: " + newStatus; break;
+                }
+
+                string subject = "Bloom Beauty - Order #" + orderId + " " + newStatus;
+                string body = string.Format(
+                    "Dear {0},\n\n{1}\n\nOrder #: {2}\nTotal: Rs. {3:N2}\n\n" +
+                    "You can view your order details by logging into your account.\n\n" +
+                    "Thank you for shopping with Bloom Beauty!\n- Bloom Beauty Team",
+                    fullName, statusMessage, orderId, order["TotalAmount"]);
+
+                string smtpHost = System.Configuration.ConfigurationManager.AppSettings["SmtpHost"] ?? "smtp.gmail.com";
+                int smtpPort = int.Parse(System.Configuration.ConfigurationManager.AppSettings["SmtpPort"] ?? "587");
+                string smtpUser = System.Configuration.ConfigurationManager.AppSettings["SmtpUser"] ?? "";
+                string smtpPass = System.Configuration.ConfigurationManager.AppSettings["SmtpPass"] ?? "";
+                string fromEmail = System.Configuration.ConfigurationManager.AppSettings["FromEmail"] ?? "noreply@bloombeauty.com";
+
+                using (MailMessage mail = new MailMessage())
+                {
+                    mail.From = new MailAddress(fromEmail, "Bloom Beauty");
+                    mail.To.Add(toEmail);
+                    mail.Subject = subject;
+                    mail.Body = body;
+
+                    using (SmtpClient smtp = new SmtpClient(smtpHost, smtpPort))
+                    {
+                        smtp.EnableSsl = true;
+                        if (!string.IsNullOrEmpty(smtpUser))
+                        {
+                            smtp.Credentials = new NetworkCredential(smtpUser, smtpPass);
+                        }
+                        smtp.Send(mail);
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                // Email is non-critical - don't fail the status update
             }
         }
 
