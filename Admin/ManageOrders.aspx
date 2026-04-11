@@ -61,6 +61,15 @@
                     </span>
                 </ItemTemplate>
             </asp:TemplateField>
+            <asp:TemplateField HeaderText="Payment">
+                <ItemTemplate>
+                    <%# Eval("PaymentMethod") %>
+                    <br />
+                    <small class='<%# Eval("PaymentStatus").ToString() == "Paid" ? "text-success font-weight-bold" : "text-warning" %>'>
+                        <%# Eval("PaymentStatus") %>
+                    </small>
+                </ItemTemplate>
+            </asp:TemplateField>
             <asp:TemplateField HeaderText="Items">
                 <ItemTemplate>
                     <%# Eval("ItemCount") %>
@@ -83,7 +92,7 @@
             </asp:TemplateField>
             <asp:TemplateField HeaderText="View">
                 <ItemTemplate>
-                    <a href='<%# "~/OrderDetails.aspx?id=" + Eval("Id") %>' class="btn btn-sm btn-purple">
+                    <a href='<%# ResolveUrl("~/OrderDetails.aspx?id=" + Eval("Id")) %>' class="btn btn-sm btn-purple">
                         <i class="fa fa-eye"></i>
                     </a>
                 </ItemTemplate>

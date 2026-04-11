@@ -35,7 +35,7 @@
                             <li class="nav-item"><a class="nav-link" href="Cart.aspx"><i class="fa fa-shopping-cart"></i> Cart</a></li>
                             <li class="nav-item"><a class="nav-link" href="Orders.aspx"><i class="fa fa-list-alt"></i> Orders</a></li>
                             <li class="nav-item"><a class="nav-link" href="Profile.aspx"><i class="fa fa-user"></i> Profile</a></li>
-                            <% if (HttpContext.Current.User.IsInRole("Admin")) { %>
+                            <% if (HttpContext.Current.User.IsInRole("Admin") || HttpContext.Current.User.IsInRole("Manager")) { %>
                                 <li class="nav-item"><a class="nav-link text-warning" href="Admin/Dashboard.aspx"><i class="fa fa-cog"></i> Admin</a></li>
                             <% } %>
                             <li class="nav-item">

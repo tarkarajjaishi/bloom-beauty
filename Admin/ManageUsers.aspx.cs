@@ -47,10 +47,20 @@ namespace BloomBeauty.Admin
             if (e.CommandName == "UpdateRole")
             {
                 int userId = Convert.ToInt32(e.CommandArgument);
+                int currentUserId = GetCurrentUserId();
 
                 GridViewRow row = (GridViewRow)((Control)e.CommandSource).NamingContainer;
                 DropDownList ddlRole = (DropDownList)row.FindControl("ddlRole");
                 string newRole = ddlRole.SelectedValue;
+
+                // Prevent changing your own role (to avoid lockout)
+                if (userId == currentUserId && newRole != "Admin")
+                {
+                    lblMessage.Text = "<i class='fa fa-exclamation-circle'></i> You cannot change your own role. This would lock you out of the admin panel.";
+                    lblMessage.CssClass = "alert alert-danger d-block";
+                    lblMessage.Visible = true;
+                    return;
+                }
 
                 string sql = "UPDATE Users SET Role=@Role WHERE Id=@Id";
                 DbHelper.ExecuteNonQuery(sql,

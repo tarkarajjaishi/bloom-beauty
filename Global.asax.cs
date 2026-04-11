@@ -9,6 +9,7 @@ namespace BloomBeauty
         protected void Application_Start(object sender, EventArgs e)
         {
             DatabaseInit.Initialize();
+            DatabaseInit.MigrateDatabase();
         }
 
         protected void Application_AuthenticateRequest(object sender, EventArgs e)

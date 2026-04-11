@@ -42,6 +42,13 @@
                             <div class="col-sm-8"><asp:Literal ID="litStatus" runat="server" /></div>
                         </div>
                         <div class="row mb-3">
+                            <div class="col-sm-4 font-weight-bold">Payment Method:</div>
+                            <div class="col-sm-8">
+                                <asp:Literal ID="litPaymentMethod" runat="server" />
+                                <asp:Literal ID="litPaymentStatus" runat="server" />
+                            </div>
+                        </div>
+                        <div class="row mb-3">
                             <div class="col-sm-4 font-weight-bold">Shipping Address:</div>
                             <div class="col-sm-8"><asp:Literal ID="litAddress" runat="server" /></div>
                         </div>

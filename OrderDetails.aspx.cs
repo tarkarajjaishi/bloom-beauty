@@ -45,12 +45,15 @@ namespace BloomBeauty
                 return;
             }
 
-            // Load order and verify ownership
-            string orderSql = @"SELECT Id, TotalAmount, Status, ShippingAddress, CreatedDate, UserId
+            // Load order and verify ownership (admins/managers can view any order)
+            string orderSql = @"SELECT Id, TotalAmount, Status, ShippingAddress, CreatedDate, UserId,
+                                ISNULL(PaymentMethod, 'Cash on Delivery') AS PaymentMethod,
+                                ISNULL(PaymentStatus, 'Pending') AS PaymentStatus
                                 FROM Orders WHERE Id = @OrderId";
             DataRow order = DbHelper.ExecuteQuerySingle(orderSql, new SqlParameter("@OrderId", orderId));
 
-            if (order == null || Convert.ToInt32(order["UserId"]) != userId)
+            bool isAdmin = Context.User.IsInRole("Admin") || Context.User.IsInRole("Manager");
+            if (order == null || (!isAdmin && Convert.ToInt32(order["UserId"]) != userId))
             {
                 pnlOrder.Visible = false;
                 pnlNotFound.Visible = true;
@@ -64,6 +67,17 @@ namespace BloomBeauty
             litOrderId.Text = order["Id"].ToString();
             litOrderNum.Text = order["Id"].ToString();
             litOrderDate.Text = Convert.ToDateTime(order["CreatedDate"]).ToString("MMMM dd, yyyy 'at' hh:mm tt");
+            // Payment info
+            string payMethod = order["PaymentMethod"].ToString();
+            string payStatus = order["PaymentStatus"].ToString();
+            string payIcon = payMethod == "eSewa"
+                ? "<img src='Images/esewa-logo.svg' alt='eSewa' style='height:25px; vertical-align:middle;' /> "
+                : "<i class='fa fa-money'></i> ";
+            litPaymentMethod.Text = payIcon + payMethod;
+
+            string payBadgeClass = payStatus == "Paid" ? "badge-success" : "badge-warning";
+            litPaymentStatus.Text = " <span class='badge " + payBadgeClass + "'>" + payStatus + "</span>";
+
             litAddress.Text = order["ShippingAddress"] != DBNull.Value ? order["ShippingAddress"].ToString() : "N/A";
             litTotal.Text = Convert.ToDecimal(order["TotalAmount"]).ToString("N2");
 

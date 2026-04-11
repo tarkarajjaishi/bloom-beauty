@@ -31,6 +31,15 @@
                         </span>
                     </ItemTemplate>
                 </asp:TemplateField>
+                <asp:TemplateField HeaderText="Payment">
+                    <ItemTemplate>
+                        <%# Eval("PaymentMethod") %>
+                        <br />
+                        <small class='<%# Eval("PaymentStatus").ToString() == "Paid" ? "text-success" : "text-warning" %>'>
+                            <%# Eval("PaymentStatus") %>
+                        </small>
+                    </ItemTemplate>
+                </asp:TemplateField>
                 <asp:TemplateField HeaderText="Items">
                     <ItemTemplate>
                         <%# Eval("ItemCount") %> item(s)

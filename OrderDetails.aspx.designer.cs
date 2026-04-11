@@ -41,6 +41,8 @@ namespace BloomBeauty
         /// <summary>
         /// litAddress control.
         /// </summary>
+        protected global::System.Web.UI.WebControls.Literal litPaymentMethod;
+        protected global::System.Web.UI.WebControls.Literal litPaymentStatus;
         protected global::System.Web.UI.WebControls.Literal litAddress;
 
         /// <summary>

@@ -27,6 +27,8 @@ namespace BloomBeauty
             if (userId <= 0) return;
 
             string sql = @"SELECT o.Id, o.TotalAmount, o.Status, o.CreatedDate,
+                           ISNULL(o.PaymentMethod, 'Cash on Delivery') AS PaymentMethod,
+                           ISNULL(o.PaymentStatus, 'Pending') AS PaymentStatus,
                            (SELECT COUNT(*) FROM OrderItems oi WHERE oi.OrderId = o.Id) AS ItemCount
                            FROM Orders o
                            WHERE o.UserId = @UserId

@@ -64,8 +64,21 @@ namespace BloomBeauty
 
             if (e.CommandName == "Increase")
             {
-                string sql = "UPDATE CartItems SET Quantity = Quantity + 1 WHERE Id = @Id";
-                DbHelper.ExecuteNonQuery(sql, new SqlParameter("@Id", cartItemId));
+                // Cap quantity at 10
+                object currentQtyObj = DbHelper.ExecuteScalar(
+                    "SELECT Quantity FROM CartItems WHERE Id = @Id",
+                    new SqlParameter("@Id", cartItemId));
+                if (currentQtyObj != null && Convert.ToInt32(currentQtyObj) >= 10)
+                {
+                    lblMessage.Text = "<i class='fa fa-exclamation-circle'></i> Maximum quantity per item is 10.";
+                    lblMessage.CssClass = "alert alert-warning d-block";
+                    lblMessage.Visible = true;
+                }
+                else
+                {
+                    string sql = "UPDATE CartItems SET Quantity = Quantity + 1 WHERE Id = @Id";
+                    DbHelper.ExecuteNonQuery(sql, new SqlParameter("@Id", cartItemId));
+                }
                 BindCart();
             }
             else if (e.CommandName == "Decrease")

@@ -29,6 +29,8 @@ namespace BloomBeauty.Admin
             {
                 sql = @"SELECT o.Id, o.TotalAmount, o.Status, o.CreatedDate,
                         u.FullName,
+                        ISNULL(o.PaymentMethod, 'Cash on Delivery') AS PaymentMethod,
+                        ISNULL(o.PaymentStatus, 'Pending') AS PaymentStatus,
                         (SELECT COUNT(*) FROM OrderItems oi WHERE oi.OrderId = o.Id) AS ItemCount
                         FROM Orders o
                         INNER JOIN Users u ON o.UserId = u.Id
@@ -39,6 +41,8 @@ namespace BloomBeauty.Admin
             {
                 sql = @"SELECT o.Id, o.TotalAmount, o.Status, o.CreatedDate,
                         u.FullName,
+                        ISNULL(o.PaymentMethod, 'Cash on Delivery') AS PaymentMethod,
+                        ISNULL(o.PaymentStatus, 'Pending') AS PaymentStatus,
                         (SELECT COUNT(*) FROM OrderItems oi WHERE oi.OrderId = o.Id) AS ItemCount
                         FROM Orders o
                         INNER JOIN Users u ON o.UserId = u.Id
@@ -60,7 +64,7 @@ namespace BloomBeauty.Admin
                 if (row.RowType == DataControlRowType.DataRow)
                 {
                     DropDownList ddlStatus = (DropDownList)row.FindControl("ddlStatus");
-                    string currentStatus = DataBinder.Eval(dt.Rows[row.RowIndex], "Status").ToString();
+                    string currentStatus = dt.Rows[row.RowIndex]["Status"].ToString();
                     if (ddlStatus.Items.FindByValue(currentStatus) != null)
                     {
                         ddlStatus.SelectedValue = currentStatus;

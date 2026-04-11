@@ -37,6 +37,27 @@ namespace BloomBeauty
 
             CreateTables();
             SeedData();
+            return;
+        }
+
+        public static void MigrateDatabase()
+        {
+            try
+            {
+                // Add PaymentMethod and PaymentStatus columns if they don't exist
+                string migrateSql = @"
+                    IF NOT EXISTS (SELECT * FROM sys.columns WHERE object_id = OBJECT_ID('Orders') AND name = 'PaymentMethod')
+                    ALTER TABLE Orders ADD PaymentMethod NVARCHAR(50) NOT NULL DEFAULT 'Cash on Delivery';
+
+                    IF NOT EXISTS (SELECT * FROM sys.columns WHERE object_id = OBJECT_ID('Orders') AND name = 'PaymentStatus')
+                    ALTER TABLE Orders ADD PaymentStatus NVARCHAR(20) NOT NULL DEFAULT 'Pending';
+                ";
+                DbHelper.ExecuteNonQuery(migrateSql);
+            }
+            catch (Exception)
+            {
+                // Migration is best-effort on existing databases
+            }
         }
 
         private static void CreateTables()
@@ -94,6 +115,8 @@ namespace BloomBeauty
                     TotalAmount DECIMAL(18,2) NOT NULL,
                     Status NVARCHAR(20) NOT NULL DEFAULT 'Pending',
                     ShippingAddress NVARCHAR(500),
+                    PaymentMethod NVARCHAR(50) NOT NULL DEFAULT 'Cash on Delivery',
+                    PaymentStatus NVARCHAR(20) NOT NULL DEFAULT 'Pending',
                     CreatedDate DATETIME NOT NULL DEFAULT GETDATE()
                 );
 

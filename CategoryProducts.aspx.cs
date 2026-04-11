@@ -17,8 +17,8 @@ namespace BloomBeauty
 
         private void LoadProducts()
         {
-            string catId = Request.QueryString["id"];
-            if (string.IsNullOrEmpty(catId))
+            int catIdValue;
+            if (!int.TryParse(Request.QueryString["id"], out catIdValue) || catIdValue <= 0)
             {
                 Response.Redirect("Categories.aspx");
                 return;
@@ -26,7 +26,7 @@ namespace BloomBeauty
 
             DataRow cat = DbHelper.ExecuteQuerySingle(
                 "SELECT Name, Description FROM Categories WHERE Id=@id AND IsDeleted=0",
-                new SqlParameter("@id", int.Parse(catId)));
+                new SqlParameter("@id", catIdValue));
 
             if (cat == null)
             {
@@ -40,7 +40,7 @@ namespace BloomBeauty
 
             DataTable dt = DbHelper.ExecuteQuery(
                 "SELECT Id, Name, Description, Price, ImageUrl FROM Products WHERE CategoryId=@cid AND IsDeleted=0 ORDER BY CreatedDate DESC",
-                new SqlParameter("@cid", int.Parse(catId)));
+                new SqlParameter("@cid", catIdValue));
 
             if (dt.Rows.Count > 0)
             {
