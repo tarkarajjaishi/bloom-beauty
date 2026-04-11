@@ -53,6 +53,30 @@ namespace BloomBeauty
                     ALTER TABLE Orders ADD PaymentStatus NVARCHAR(20) NOT NULL DEFAULT 'Pending';
                 ";
                 DbHelper.ExecuteNonQuery(migrateSql);
+
+                // Update category images from picsum to proper beauty images
+                string updateImages = @"
+                    UPDATE Categories SET ImageUrl='https://images.pexels.com/photos/3735619/pexels-photo-3735619.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop' WHERE Name='Skincare' AND ImageUrl LIKE '%picsum%';
+                    UPDATE Categories SET ImageUrl='https://images.pexels.com/photos/7428102/pexels-photo-7428102.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop' WHERE Name='Haircare' AND ImageUrl LIKE '%picsum%';
+                    UPDATE Categories SET ImageUrl='https://images.pexels.com/photos/3018845/pexels-photo-3018845.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop' WHERE Name='Makeup' AND ImageUrl LIKE '%picsum%';
+                    UPDATE Categories SET ImageUrl='https://images.pexels.com/photos/5240623/pexels-photo-5240623.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop' WHERE Name='Body Care' AND ImageUrl LIKE '%picsum%';
+                    UPDATE Categories SET ImageUrl='https://images.pexels.com/photos/29228985/pexels-photo-29228985.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop' WHERE Name='Nail Care' AND ImageUrl LIKE '%picsum%';
+                    UPDATE Categories SET ImageUrl='https://images.pexels.com/photos/965989/pexels-photo-965989.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop' WHERE Name='Fragrance' AND ImageUrl LIKE '%picsum%';
+
+                    UPDATE Products SET ImageUrl='https://images.pexels.com/photos/29675497/pexels-photo-29675497.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop' WHERE Name='Vitamin C Serum' AND ImageUrl LIKE '%picsum%';
+                    UPDATE Products SET ImageUrl='https://images.pexels.com/photos/34939747/pexels-photo-34939747.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop' WHERE Name='Hydrating Moisturizer' AND ImageUrl LIKE '%picsum%';
+                    UPDATE Products SET ImageUrl='https://images.pexels.com/photos/29044029/pexels-photo-29044029.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop' WHERE Name='Gentle Cleanser' AND ImageUrl LIKE '%picsum%';
+                    UPDATE Products SET ImageUrl='https://images.pexels.com/photos/4841353/pexels-photo-4841353.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop' WHERE Name='Argan Oil Shampoo' AND ImageUrl LIKE '%picsum%';
+                    UPDATE Products SET ImageUrl='https://images.pexels.com/photos/17545641/pexels-photo-17545641.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop' WHERE Name='Hair Repair Mask' AND ImageUrl LIKE '%picsum%';
+                    UPDATE Products SET ImageUrl='https://images.pexels.com/photos/234220/pexels-photo-234220.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop' WHERE Name='Matte Lipstick Set' AND ImageUrl LIKE '%picsum%';
+                    UPDATE Products SET ImageUrl='https://images.pexels.com/photos/1830447/pexels-photo-1830447.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop' WHERE Name='Foundation SPF 30' AND ImageUrl LIKE '%picsum%';
+                    UPDATE Products SET ImageUrl='https://images.pexels.com/photos/1339340/pexels-photo-1339340.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop' WHERE Name='Eye Shadow Palette' AND ImageUrl LIKE '%picsum%';
+                    UPDATE Products SET ImageUrl='https://images.pexels.com/photos/11935638/pexels-photo-11935638.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop' WHERE Name='Body Butter Cream' AND ImageUrl LIKE '%picsum%';
+                    UPDATE Products SET ImageUrl='https://images.pexels.com/photos/34939732/pexels-photo-34939732.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop' WHERE Name='Exfoliating Scrub' AND ImageUrl LIKE '%picsum%';
+                    UPDATE Products SET ImageUrl='https://images.pexels.com/photos/3609620/pexels-photo-3609620.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop' WHERE Name='Gel Nail Polish Set' AND ImageUrl LIKE '%picsum%';
+                    UPDATE Products SET ImageUrl='https://images.pexels.com/photos/3989394/pexels-photo-3989394.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop' WHERE Name='Rose Perfume' AND ImageUrl LIKE '%picsum%';
+                ";
+                DbHelper.ExecuteNonQuery(updateImages);
             }
             catch (Exception)
             {
@@ -186,12 +210,12 @@ namespace BloomBeauty
                 "Exquisite fragrances and perfumes for every mood and occasion from top brands."
             };
             string[] catImages = {
-                "https://picsum.photos/seed/skincare/400/200",
-                "https://picsum.photos/seed/haircare/400/200",
-                "https://picsum.photos/seed/makeup/400/200",
-                "https://picsum.photos/seed/bodycare/400/200",
-                "https://picsum.photos/seed/nailcare/400/200",
-                "https://picsum.photos/seed/fragrance/400/200"
+                "https://images.pexels.com/photos/3735619/pexels-photo-3735619.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop",
+                "https://images.pexels.com/photos/7428102/pexels-photo-7428102.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop",
+                "https://images.pexels.com/photos/3018845/pexels-photo-3018845.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop",
+                "https://images.pexels.com/photos/5240623/pexels-photo-5240623.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop",
+                "https://images.pexels.com/photos/29228985/pexels-photo-29228985.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop",
+                "https://images.pexels.com/photos/965989/pexels-photo-965989.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop"
             };
 
             for (int i = 0; i < catNames.Length; i++)
@@ -205,18 +229,18 @@ namespace BloomBeauty
 
             // Seed Products
             string[,] products = {
-                { "Vitamin C Serum", "Brightening vitamin C serum with hyaluronic acid for radiant skin", "1250.00", "1", "https://picsum.photos/seed/serum/400/200" },
-                { "Hydrating Moisturizer", "Deep hydrating moisturizer with natural ingredients for all skin types", "890.00", "1", "https://picsum.photos/seed/moisturizer/400/200" },
-                { "Gentle Cleanser", "Mild foaming cleanser that removes impurities without stripping moisture", "650.00", "1", "https://picsum.photos/seed/cleanser/400/200" },
-                { "Argan Oil Shampoo", "Nourishing shampoo enriched with argan oil for smooth silky hair", "780.00", "2", "https://picsum.photos/seed/shampoo/400/200" },
-                { "Hair Repair Mask", "Intensive repair mask for damaged and color-treated hair", "1100.00", "2", "https://picsum.photos/seed/hairmask/400/200" },
-                { "Matte Lipstick Set", "Long-lasting matte lipstick collection in six stunning shades", "1450.00", "3", "https://picsum.photos/seed/lipstick/400/200" },
-                { "Foundation SPF 30", "Full coverage foundation with sun protection for flawless look", "1680.00", "3", "https://picsum.photos/seed/foundation/400/200" },
-                { "Eye Shadow Palette", "Professional 12-shade eye shadow palette with shimmer and matte finishes", "1320.00", "3", "https://picsum.photos/seed/eyeshadow/400/200" },
-                { "Body Butter Cream", "Rich shea butter body cream for deep moisturizing and soft skin", "750.00", "4", "https://picsum.photos/seed/bodybutter/400/200" },
-                { "Exfoliating Scrub", "Natural exfoliating body scrub with coffee and coconut oil", "680.00", "4", "https://picsum.photos/seed/scrub/400/200" },
-                { "Gel Nail Polish Set", "Professional gel nail polish kit with 8 vibrant colors and UV lamp", "2200.00", "5", "https://picsum.photos/seed/nailpolish/400/200" },
-                { "Rose Perfume", "Elegant rose-scented perfume with long-lasting fragrance notes", "2800.00", "6", "https://picsum.photos/seed/perfume/400/200" }
+                { "Vitamin C Serum", "Brightening vitamin C serum with hyaluronic acid for radiant skin", "1250.00", "1", "https://images.pexels.com/photos/29675497/pexels-photo-29675497.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" },
+                { "Hydrating Moisturizer", "Deep hydrating moisturizer with natural ingredients for all skin types", "890.00", "1", "https://images.pexels.com/photos/34939747/pexels-photo-34939747.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" },
+                { "Gentle Cleanser", "Mild foaming cleanser that removes impurities without stripping moisture", "650.00", "1", "https://images.pexels.com/photos/29044029/pexels-photo-29044029.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" },
+                { "Argan Oil Shampoo", "Nourishing shampoo enriched with argan oil for smooth silky hair", "780.00", "2", "https://images.pexels.com/photos/4841353/pexels-photo-4841353.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" },
+                { "Hair Repair Mask", "Intensive repair mask for damaged and color-treated hair", "1100.00", "2", "https://images.pexels.com/photos/17545641/pexels-photo-17545641.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" },
+                { "Matte Lipstick Set", "Long-lasting matte lipstick collection in six stunning shades", "1450.00", "3", "https://images.pexels.com/photos/234220/pexels-photo-234220.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" },
+                { "Foundation SPF 30", "Full coverage foundation with sun protection for flawless look", "1680.00", "3", "https://images.pexels.com/photos/1830447/pexels-photo-1830447.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" },
+                { "Eye Shadow Palette", "Professional 12-shade eye shadow palette with shimmer and matte finishes", "1320.00", "3", "https://images.pexels.com/photos/1339340/pexels-photo-1339340.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" },
+                { "Body Butter Cream", "Rich shea butter body cream for deep moisturizing and soft skin", "750.00", "4", "https://images.pexels.com/photos/11935638/pexels-photo-11935638.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" },
+                { "Exfoliating Scrub", "Natural exfoliating body scrub with coffee and coconut oil", "680.00", "4", "https://images.pexels.com/photos/34939732/pexels-photo-34939732.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" },
+                { "Gel Nail Polish Set", "Professional gel nail polish kit with 8 vibrant colors and UV lamp", "2200.00", "5", "https://images.pexels.com/photos/3609620/pexels-photo-3609620.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" },
+                { "Rose Perfume", "Elegant rose-scented perfume with long-lasting fragrance notes", "2800.00", "6", "https://images.pexels.com/photos/3989394/pexels-photo-3989394.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" }
             };
 
             for (int i = 0; i < products.GetLength(0); i++)
