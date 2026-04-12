@@ -39,7 +39,7 @@ namespace BloomBeauty.Admin
             litPendingOrders.Text = pendingOrders != null ? pendingOrders.ToString() : "0";
 
             // Total Revenue
-            object totalRevenue = DbHelper.ExecuteScalar("SELECT ISNULL(SUM(TotalAmount),0) FROM Orders WHERE Status<>'Cancelled'");
+            object totalRevenue = DbHelper.ExecuteScalar("SELECT ISNULL(SUM(TotalAmount),0) FROM Orders WHERE Status<>'Cancel'");
             if (totalRevenue != null && totalRevenue != DBNull.Value)
             {
                 litTotalRevenue.Text = Convert.ToDecimal(totalRevenue).ToString("N2");
@@ -78,9 +78,9 @@ namespace BloomBeauty.Admin
             {
                 case "Pending": return "badge-warning";
                 case "Confirmed": return "badge-info";
-                case "Shipped": return "badge-primary";
+                case "Delivery": return "badge-primary";
                 case "Delivered": return "badge-success";
-                case "Cancelled": return "badge-danger";
+                case "Cancel": return "badge-danger";
                 default: return "badge-secondary";
             }
         }

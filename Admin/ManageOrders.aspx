@@ -19,9 +19,9 @@
                     <asp:ListItem Value="All" Text="All Orders" />
                     <asp:ListItem Value="Pending" Text="Pending" />
                     <asp:ListItem Value="Confirmed" Text="Confirmed" />
-                    <asp:ListItem Value="Shipped" Text="Shipped" />
+                    <asp:ListItem Value="Delivery" Text="Delivery" />
                     <asp:ListItem Value="Delivered" Text="Delivered" />
-                    <asp:ListItem Value="Cancelled" Text="Cancelled" />
+                    <asp:ListItem Value="Cancel" Text="Cancel" />
                 </asp:DropDownList>
                 <asp:Label ID="lblOrderCount" runat="server" CssClass="text-muted" />
             </div>
@@ -81,9 +81,9 @@
                         <asp:DropDownList ID="ddlStatus" runat="server" CssClass="form-control form-control-sm mr-1">
                             <asp:ListItem Value="Pending" Text="Pending" />
                             <asp:ListItem Value="Confirmed" Text="Confirmed" />
-                            <asp:ListItem Value="Shipped" Text="Shipped" />
+                            <asp:ListItem Value="Delivery" Text="Delivery" />
                             <asp:ListItem Value="Delivered" Text="Delivered" />
-                            <asp:ListItem Value="Cancelled" Text="Cancelled" />
+                            <asp:ListItem Value="Cancel" Text="Cancel" />
                         </asp:DropDownList>
                         <asp:Button ID="btnUpdateStatus" runat="server" Text="Update" CssClass="btn btn-sm btn-info"
                             CommandName="UpdateStatus" CommandArgument='<%# Eval("Id") %>' />

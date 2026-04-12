@@ -111,9 +111,9 @@ namespace BloomBeauty.Admin
             {
                 case "Pending": return "badge-warning";
                 case "Confirmed": return "badge-info";
-                case "Shipped": return "badge-primary";
+                case "Delivery": return "badge-primary";
                 case "Delivered": return "badge-success";
-                case "Cancelled": return "badge-danger";
+                case "Cancel": return "badge-danger";
                 default: return "badge-secondary";
             }
         }
@@ -136,9 +136,9 @@ namespace BloomBeauty.Admin
                 switch (newStatus)
                 {
                     case "Confirmed": statusMessage = "Your order has been confirmed and is being prepared."; break;
-                    case "Shipped": statusMessage = "Your order has been shipped and is on its way!"; break;
+                    case "Delivery": statusMessage = "Your order is out for delivery and is on its way!"; break;
                     case "Delivered": statusMessage = "Your order has been delivered. Enjoy your products!"; break;
-                    case "Cancelled": statusMessage = "Your order has been cancelled. If you have questions, please contact us."; break;
+                    case "Cancel": statusMessage = "Your order has been cancelled. If you have questions, please contact us."; break;
                     default: statusMessage = "Your order status has been updated to: " + newStatus; break;
                 }
 

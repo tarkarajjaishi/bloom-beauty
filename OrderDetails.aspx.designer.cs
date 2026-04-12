@@ -56,9 +56,9 @@ namespace BloomBeauty
         protected global::System.Web.UI.WebControls.Literal litTotal;
 
         /// <summary>
-        /// pnlCancelled control.
+        /// pnlCancel control.
         /// </summary>
-        protected global::System.Web.UI.WebControls.Panel pnlCancelled;
+        protected global::System.Web.UI.WebControls.Panel pnlCancel;
 
         /// <summary>
         /// pnlTimeline control.
@@ -76,9 +76,9 @@ namespace BloomBeauty
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl timelineConfirmed;
 
         /// <summary>
-        /// timelineShipped control.
+        /// timelineDelivery control.
         /// </summary>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl timelineShipped;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl timelineDelivery;
 
         /// <summary>
         /// timelineDelivered control.

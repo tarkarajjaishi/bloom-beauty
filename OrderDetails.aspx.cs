@@ -100,18 +100,18 @@ namespace BloomBeauty
 
         private void BuildTimeline(string status)
         {
-            if (status == "Cancelled")
+            if (status == "Cancel")
             {
                 pnlTimeline.Visible = false;
-                pnlCancelled.Visible = true;
+                pnlCancel.Visible = true;
                 return;
             }
 
             pnlTimeline.Visible = true;
-            pnlCancelled.Visible = false;
+            pnlCancel.Visible = false;
 
             // Determine which steps are completed or active
-            string[] steps = { "Pending", "Confirmed", "Shipped", "Delivered" };
+            string[] steps = { "Pending", "Confirmed", "Delivery", "Delivered" };
             int currentIndex = Array.IndexOf(steps, status);
 
             // Pending
@@ -126,11 +126,11 @@ namespace BloomBeauty
             else if (currentIndex > 1)
                 timelineConfirmed.Attributes["class"] = "timeline-item completed";
 
-            // Shipped
+            // Delivery
             if (currentIndex == 2)
-                timelineShipped.Attributes["class"] = "timeline-item active";
+                timelineDelivery.Attributes["class"] = "timeline-item active";
             else if (currentIndex > 2)
-                timelineShipped.Attributes["class"] = "timeline-item completed";
+                timelineDelivery.Attributes["class"] = "timeline-item completed";
 
             // Delivered
             if (currentIndex == 3)
@@ -143,9 +143,9 @@ namespace BloomBeauty
             {
                 case "Pending": return "badge-warning";
                 case "Confirmed": return "badge-info";
-                case "Shipped": return "badge-primary";
+                case "Delivery": return "badge-primary";
                 case "Delivered": return "badge-success";
-                case "Cancelled": return "badge-danger";
+                case "Cancel": return "badge-danger";
                 default: return "badge-secondary";
             }
         }

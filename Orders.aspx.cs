@@ -55,9 +55,9 @@ namespace BloomBeauty
             {
                 case "Pending": return "badge-warning";
                 case "Confirmed": return "badge-info";
-                case "Shipped": return "badge-primary";
+                case "Delivery": return "badge-primary";
                 case "Delivered": return "badge-success";
-                case "Cancelled": return "badge-danger";
+                case "Cancel": return "badge-danger";
                 default: return "badge-secondary";
             }
         }

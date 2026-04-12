@@ -102,7 +102,7 @@
                         <h5 class="mb-0"><i class="fa fa-clock-o"></i> Delivery Timeline</h5>
                     </div>
                     <div class="card-body p-4">
-                        <asp:Panel ID="pnlCancelled" runat="server" Visible="false">
+                        <asp:Panel ID="pnlCancel" runat="server" Visible="false">
                             <div class="text-center py-3">
                                 <i class="fa fa-times-circle fa-3x text-danger mb-2"></i>
                                 <h5 class="text-danger">Order Cancelled</h5>
@@ -120,9 +120,9 @@
                                     <h6 class="font-weight-bold">Confirmed</h6>
                                     <p class="text-muted small mb-0">Order has been confirmed</p>
                                 </li>
-                                <li id="timelineShipped" runat="server" class="timeline-item">
-                                    <h6 class="font-weight-bold">Shipped</h6>
-                                    <p class="text-muted small mb-0">Order is on its way</p>
+                                <li id="timelineDelivery" runat="server" class="timeline-item">
+                                    <h6 class="font-weight-bold">Delivery</h6>
+                                    <p class="text-muted small mb-0">Order is out for delivery</p>
                                 </li>
                                 <li id="timelineDelivered" runat="server" class="timeline-item">
                                     <h6 class="font-weight-bold">Delivered</h6>

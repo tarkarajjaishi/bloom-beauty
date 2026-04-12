@@ -77,6 +77,13 @@ namespace BloomBeauty
                     UPDATE Products SET ImageUrl='https://images.pexels.com/photos/3989394/pexels-photo-3989394.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop' WHERE Name='Rose Perfume' AND ImageUrl LIKE '%picsum%';
                 ";
                 DbHelper.ExecuteNonQuery(updateImages);
+
+                // Rename order statuses to match assignment requirements
+                string updateStatuses = @"
+                    UPDATE Orders SET Status='Delivery' WHERE Status='Shipped';
+                    UPDATE Orders SET Status='Cancel' WHERE Status='Cancelled';
+                ";
+                DbHelper.ExecuteNonQuery(updateStatuses);
             }
             catch (Exception)
             {
